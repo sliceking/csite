@@ -1,0 +1,97 @@
+{{define "base"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} — Grace Chapel</title>
+  <meta name="description" content="{{.Description}}">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Grace Chapel home">
+        <span class="brand-mark" aria-hidden="true">GC</span>
+        <span class="brand-name">Grace Chapel</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/"{{if eq .Active "/"}} aria-current="page"{{end}}>Home</a></li>
+          <li><a href="/about"{{if eq .Active "/about"}} aria-current="page"{{end}}>About</a></li>
+          <li><a href="/ministries"{{if eq .Active "/ministries"}} aria-current="page"{{end}}>Ministries</a></li>
+          <li><a href="/sermons"{{if eq .Active "/sermons"}} aria-current="page"{{end}}>Sermons</a></li>
+          <li><a href="/events"{{if eq .Active "/events"}} aria-current="page"{{end}}>Events</a></li>
+          <li><a href="/contact"{{if eq .Active "/contact"}} aria-current="page"{{end}}>Contact</a></li>
+          <li><a class="nav-give" href="/give"{{if eq .Active "/give"}} aria-current="page"{{end}}>Give</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{template "content" .}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Grace Chapel</p>
+        <p class="muted">A neighborhood church for every season of life.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Visit</p>
+        <p class="muted">123 Placeholder Street<br>Your City, ST 00000</p>
+      </div>
+      <div>
+        <p class="footer-heading">Times</p>
+        <p class="muted">Sundays at 9:00 &amp; 11:00 AM<br>Wednesdays at 7:00 PM</p>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <p class="muted">hello@example.org<br>(555) 555-0100</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="muted">&copy; {{.Year}} Grace Chapel. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <template id="prayer-form-template">
+    <form class="form" data-simulated-form data-success-title="Prayer request received" data-success-body="Thank you for sharing. This is a draft site, so nothing was sent — but in the live site our prayer team would be lifting you up this week.">
+      <div class="form-row">
+        <label for="prayer-name">Name (optional)</label>
+        <input id="prayer-name" name="name" type="text" autocomplete="name">
+      </div>
+      <div class="form-row">
+        <label for="prayer-request">Your request</label>
+        <textarea id="prayer-request" name="request" rows="4" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Send request</button>
+      <p class="form-note">Prayer requests are kept confidential unless you say otherwise.</p>
+    </form>
+  </template>
+
+  <!-- Simulated interaction modal (forms, sermons, events) -->
+  <div class="modal" id="site-modal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Close dialog" data-modal-close>&times;</button>
+      <h2 id="modal-title" class="modal-title">Notice</h2>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>
+{{end}}

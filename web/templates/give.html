@@ -1,0 +1,63 @@
+{{define "content"}}
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">Give</p>
+    <h1>Generosity that changes lives</h1>
+    <p class="lead">Your giving supports the everyday work of Grace Chapel: Sunday gatherings, kids and youth, care for neighbors, and mission beyond our walls.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid three">
+      <article class="card">
+        <p class="card-kicker">One-time</p>
+        <h3>Give once</h3>
+        <p>Make a single gift to support the ministry of Grace Chapel wherever the need is greatest.</p>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Recurring</p>
+        <h3>Give regularly</h3>
+        <p>Set up a weekly or monthly gift to help us plan and serve consistently.</p>
+      </article>
+      <article class="card">
+        <p class="card-kicker">In person</p>
+        <h3>Give on Sunday</h3>
+        <p>Giving boxes are available at the back of the worship room and in the lobby.</p>
+      </article>
+    </div>
+
+    <div class="give-panel">
+      <div>
+        <h2>Start a gift</h2>
+        <p class="muted">This draft does not process payments. In the live site this form would hand off to a secure giving provider.</p>
+        <form class="form" data-simulated-form data-success-title="Thank you!" data-success-body="This is a draft site, so no payment was processed. In the live site you would now be taken to a secure giving page.">
+          <div class="form-row">
+            <label for="give-amount">Amount (USD)</label>
+            <input id="give-amount" name="amount" type="number" min="1" step="1" placeholder="25" required>
+          </div>
+          <div class="form-row">
+            <label for="give-frequency">Frequency</label>
+            <select id="give-frequency" name="frequency">
+              <option>One-time</option>
+              <option>Monthly</option>
+              <option>Weekly</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="give-email">Email receipt to</label>
+            <input id="give-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Continue</button>
+          <p class="form-note">Gifts are tax-deductible where allowed by law. Statements are mailed each January.</p>
+        </form>
+      </div>
+      <aside class="card give-aside">
+        <h3>Other ways to give</h3>
+        <p><strong>By mail</strong><br>Grace Chapel<br>PO Box 0000<br>Your City, ST 00000</p>
+        <p><strong>Questions?</strong><br>Contact the office at (555) 555-0100.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{{end}}
