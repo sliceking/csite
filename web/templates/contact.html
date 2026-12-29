@@ -1,0 +1,62 @@
+{{define "content"}}
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1>We&rsquo;d love to hear from you</h1>
+    <p class="lead">Questions, prayer requests, or just saying hello — we read every message and will get back to you within a couple of days.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split contact-split">
+    <div class="split-copy">
+      <h2>Send a message</h2>
+      <form class="form" data-simulated-form data-success-title="Message received" data-success-body="Thanks for reaching out! This is a draft site, so nothing was actually sent — but in the real site our team would be in touch soon.">
+        <div class="form-row">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-row">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-row">
+          <label for="contact-subject">Subject</label>
+          <select id="contact-subject" name="subject">
+            <option>General question</option>
+            <option>Plan a visit</option>
+            <option>Kids &amp; youth</option>
+            <option>Prayer request</option>
+            <option>Serve with us</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-note">We never share your information. Need urgent prayer? Call the church office at (555) 555-0100.</p>
+      </form>
+    </div>
+
+    <aside class="contact-aside">
+      <div class="card">
+        <h3>Visit us</h3>
+        <p>123 Placeholder Street<br>Your City, ST 00000</p>
+        <p class="card-meta">Free parking behind the building.</p>
+      </div>
+      <div class="card">
+        <h3>Office hours</h3>
+        <p>Monday &ndash; Thursday<br>9:00 AM &ndash; 4:00 PM</p>
+        <p class="card-meta">(555) 555-0100 &middot; hello@example.org</p>
+      </div>
+      <div class="card" id="prayer">
+        <h3>Prayer request</h3>
+        <p class="card-meta">Share what is on your heart. Our prayer team prays over every request each week.</p>
+        <button class="btn btn-secondary" type="button" data-prayer-open>Send a prayer request</button>
+      </div>
+    </aside>
+  </div>
+</section>
+{{end}}
